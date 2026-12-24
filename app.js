@@ -10,6 +10,33 @@ const clamp = v => Math.max(0, Math.min(1, v));
 const pointer = { x: innerWidth / 2, y: innerHeight / 3 };
 addEventListener('pointermove', e => { pointer.x = e.clientX; pointer.y = e.clientY; });
 
+/* ---------- shows move themselves down once they're over ---------- */
+function retire(today = new Date().toLocaleDateString('sv')) { // 'sv' gives YYYY-MM-DD, local time
+  const years = document.querySelector('.years');
+  for (const gig of document.querySelectorAll('.next li')) {
+    if (gig.dataset.last >= today) continue;
+    const date = gig.querySelector('time').dateTime, year = date.slice(0, 4);
+    let block = [...years.children].find(b => b.querySelector('h3').textContent === year);
+    if (!block) {
+      block = document.createElement('div');
+      block.className = 'year';
+      block.style.setProperty('--c', ['#ff1e9d', '#f5a000', '#00a862', '#ff6e5a', '#5b8dff'][(year - 2023) % 5]);
+      block.innerHTML = `<h3>${year}</h3><ol></ol>`;
+      years.prepend(block);
+    }
+    const row = document.createElement('li'), when = document.createElement('time');
+    when.dateTime = date;
+    const month = new Date(date).toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' }); // en-GB says "Sept"
+    when.textContent = `${+date.slice(8)} ${month}`;
+    row.append(when, ` ${gig.dataset.past}`);
+    const list = block.querySelector('ol');
+    list.insertBefore(row, [...list.children].find(li => li.querySelector('time').dateTime < date) || null);
+    gig.remove();
+  }
+  if (!document.querySelector('.next li')) document.querySelector('.live > p').textContent = 'Nothing booked just now';
+}
+retire();
+
 /* ---------- the the sleeve behind: sunburst sky, checkerboard floor ---------- */
 const video = $('video');
 const gl = video.getContext('webgl');
