@@ -1,0 +1,98 @@
+@font-face { font-family: Shrik; src: url(fonts/shrikhand.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Jost; src: url(fonts/jost.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+:root { --ink: #1a0620; --cream: #fff1d0; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--ink); color: var(--cream); font: 700 1.15rem/1.35 Jost, Futura, sans-serif; }
+a { color: inherit; }
+:focus-visible { outline: 5px solid #fff; outline-offset: -8px; }
+
+#gob { height: 300vh; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+canvas#video, canvas#mouth { position: absolute; inset: 0; width: 100%; height: 100%; }
+#shout { position: absolute; left: 50%; top: 50%; width: min(70vw, 90vh); height: min(40vw, 50vh); translate: -50% -50%; background: none; border: 0; border-radius: 50%; cursor: pointer; }
+h1, .say { position: absolute; left: 0; right: 0; text-align: center; pointer-events: none; }
+h1 { top: 4svh; font: 400 min(7.4vw, 7rem)/1.2 Shrik, serif; color: #ffd9ac; -webkit-text-stroke: .16em var(--ink); paint-order: stroke fill; filter: drop-shadow(.06em .08em 0 #ff1e9d); rotate: -1.5deg; }
+.say { bottom: 4.5svh; font: 400 clamp(1rem, 2.4vw, 1.5rem)/1.3 Shrik, serif; }
+.say small { display: block; width: max-content; max-width: 94%; margin: .4rem auto 0; padding: .1rem .8rem; border-radius: 9px; background: var(--ink); font: 700 .85rem Jost, sans-serif; }
+.say { text-shadow: 0 0 6px var(--ink), 0 0 6px var(--ink), 2px 2px 0 var(--ink); }
+
+/* a row of teeth hanging over the way out */
+nav { position: relative; padding-top: clamp(40px, 7vw, 90px); }
+nav::before { content: ''; position: absolute; inset: 0 0 auto; height: clamp(40px, 7vw, 90px); background: radial-gradient(130% 100% at 50% 0, var(--cream) 62%, transparent 64%) 0 0 / 12.5% 100%; }
+nav a { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 1rem; padding: 1.2rem clamp(1rem, 5vw, 5rem); background: var(--bg); color: var(--fg); text-decoration: none; border-bottom: 6px solid var(--ink); }
+nav b { font: 400 clamp(3.2rem, 12vw, 9rem)/1.05 Shrik, serif; transform-origin: left; transition: scale .2s, letter-spacing .2s; }
+nav span { grid-column: 1; font-size: clamp(1rem, 2.4vw, 1.5rem); }
+nav canvas { grid-column: 2; grid-row: 1 / span 2; width: clamp(110px, 26vw, 320px); aspect-ratio: 4 / 3; }
+nav a:hover b, nav a:focus-visible b { scale: 1.04; letter-spacing: .03em; }
+
+/* the logo does the talking on the YouTube band */
+.taco { grid-column: 2; grid-row: 1 / span 2; width: clamp(110px, 24vw, 270px); height: clamp(110px, 24vw, 270px); object-fit: contain; transform-origin: 50% 20%; justify-self: center; }
+.listen:hover .taco, .listen:focus-visible .taco { animation: dance .35s ease-in-out infinite alternate; }
+.peeper { grid-column: 2; grid-row: 1 / span 2; width: clamp(110px, 22vw, 240px); height: auto; justify-self: center; }
+.iris { transition: translate .08s; }
+.look:hover .iris circle:nth-child(2), .look:focus-visible .iris circle:nth-child(2) { r: 40px; }
+.listen b, .watch b, .look b { align-self: end; } .listen span, .look span { align-self: start; } .watch span { align-self: start; }
+.face { grid-column: 2; grid-row: 1 / span 2; width: clamp(130px, 30vw, 340px); height: auto; margin-block: -.4rem; transform-origin: 50% 90%; }
+.watch:hover .face, .watch:focus-visible .face { animation: natter .28s ease-in-out infinite alternate; }
+@keyframes natter { from { transform: rotate(-4deg) scale(1.02, .98); } to { transform: rotate(4deg) scale(.98, 1.05) translateY(-4px); } }
+
+.record { text-align: center; padding: 3rem 1rem 4.5rem; background: #ff1e9d radial-gradient(#f5a000 2.5px, transparent 3px) 0 0 / 18px 18px; border-block: 8px solid var(--ink); }
+.record h2 { font: 400 clamp(3rem, 11vw, 7rem)/1.1 Shrik, serif; color: #ffd9ac; -webkit-text-stroke: .14em var(--ink); paint-order: stroke fill; margin-bottom: 4.5rem; }
+/* sleeve and player side by side, each in the sleeve's own stripes */
+.deck { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 5.5rem 4.5rem; max-width: 1100px; margin: 0 auto 3.5rem; padding: 0 32px; align-items: center; }
+.sleeve, .player { border: 8px solid var(--ink); box-shadow: 0 0 0 12px #00a862, 0 0 0 20px var(--ink), 0 0 0 28px #0a55e0, 0 0 0 34px var(--ink); }
+.sleeve img { display: block; width: 100%; height: auto; }
+.player { position: relative; align-self: stretch; min-height: 480px; padding: 2.6rem .8rem .8rem; background: #fff1d0; }
+.player iframe { display: block; width: 100%; height: 100%; min-height: 420px; border: 0; }
+.ball { position: absolute; width: 110px; height: auto; left: calc(50% - 55px); top: -88px; animation: bob 4s ease-in-out infinite alternate; }
+.go { display: inline-block; margin-top: 1rem; padding: .7rem 1.6rem; border-radius: 99px; background: var(--ink); text-decoration: none; }
+
+.live { position: relative; text-align: center; padding: 5rem 1rem 7rem; background: #0a55e0 radial-gradient(#f5a000 2px, transparent 2.5px) 0 0 / 22px 22px; }
+.live::after { content: ''; position: absolute; inset: auto 0 0; height: 48px; background: repeating-conic-gradient(var(--ink) 0 25%, #00a862 0 50%) 0 0 / 48px 48px; }
+.live h2, .past h2 { font: 400 clamp(3rem, 11vw, 8rem)/1.1 Shrik, serif; color: #ff1e9d; -webkit-text-stroke: .12em var(--ink); paint-order: stroke fill; }
+.past h2 { font-size: clamp(2.6rem, 8vw, 5.5rem); }
+.live > p, .key { display: table; margin: 0 auto; background: var(--ink); padding: .2rem .9rem; border-radius: 9px; }
+/* what's coming, as two fat tickets */
+.next { display: flex; flex-wrap: wrap; justify-content: center; gap: 3rem; max-width: 1000px; margin: 3rem auto 0; padding: 0 14px; list-style: none; }
+.next li { flex: 1 1 300px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .5rem; padding: 2rem 1rem; background: var(--cream); color: var(--ink); border: 8px solid var(--ink); box-shadow: 0 0 0 10px #00a862, 0 0 0 18px var(--ink); rotate: -1.5deg; }
+.next li:nth-child(even) { rotate: 1.5deg; box-shadow: 0 0 0 10px #ff1e9d, 0 0 0 18px var(--ink); }
+.next time { padding: .1rem .8rem; border-radius: 99px; background: var(--ink); color: var(--cream); }
+.next b { font: 400 clamp(2.4rem, 6vw, 3.8rem)/1.15 Shrik, serif; }
+
+/* what's gone down already */
+.past { padding: 4rem 1rem 1rem; text-align: center; }
+.years { columns: 3 19rem; column-gap: 2rem; max-width: 1150px; margin: 2.5rem auto 0; text-align: left; }
+.year { break-inside: avoid; margin-bottom: 2rem; border: 6px solid var(--c); border-radius: 26px; overflow: hidden; }
+.year h3 { padding: .2rem 1rem; background: var(--c); color: var(--ink); font: 400 3rem/1.2 Shrik, serif; }
+.year ol { list-style: none; padding: .4rem 0; }
+.year li { display: grid; grid-template-columns: 4.2rem 1fr; gap: .6rem; padding: .4rem 1rem; font-size: 1rem; }
+.year time { color: var(--c); white-space: nowrap; }
+.year li.tour { background: rgb(255 30 157 / .22); }
+.key { font-size: .95rem; }
+.key .tour { margin-left: .4rem; padding: 0 .6rem; border-radius: 6px; background: #6b1152; }
+
+/* the sleeve's frame round the first screen */
+.frame { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 7px #ff1e9d, inset 0 0 0 10px var(--ink), inset 0 0 0 16px #0a55e0, inset 0 0 0 19px var(--ink), inset 0 0 0 24px #00a862, inset 0 0 0 27px var(--ink); }
+
+/* pieces cut out of the Pick and Dry sleeve; --x/--y is where each one flees to on the way down */
+.bits { position: absolute; inset: 0; pointer-events: none; }
+.bit { position: absolute; height: auto; translate: calc(var(--p, 0) * var(--x, 0) * 1vw) calc(var(--p, 0) * var(--y, 0) * 1vh); animation: bob 5s ease-in-out infinite alternate; filter: drop-shadow(5px 6px 0 rgb(26 6 32 / .45)); }
+.disco { width: min(19vw, 17vh); left: calc(50% - min(9.5vw, 8.5vh)); top: 14svh; --y: -90; }
+.moon { width: min(16vw, 14vh); left: 6%; top: 17svh; --x: -90; animation-delay: -1s; }
+.eye { width: min(14vw, 12vh); right: 7%; top: 16svh; --x: 90; animation-delay: -2s; }
+.die { width: min(10vw, 8vh); left: 25%; top: 19svh; --x: -90; --y: -40; animation: tumble 14s linear infinite; }
+.gem { width: min(10vw, 8vh); right: 25%; top: 20svh; --x: 90; --y: -40; animation: tumble 18s linear infinite reverse; }
+.mushrooms { width: min(21vw, 17vh); left: 3%; bottom: 8svh; --x: -90; --y: 40; animation: none; }
+.mushrooms.two { left: auto; right: 3%; scale: -1 1; }
+.flame { width: min(8vw, 8vh); left: 26%; bottom: 13svh; --y: 90; transform-origin: 50% 100%; animation: burn .5s ease-in-out infinite alternate; }
+.flame.two { left: auto; right: 26%; animation-delay: -.25s; }
+.fish { width: min(17vw, 15vh); left: calc(50% - min(8.5vw, 7.5vh)); bottom: 11svh; --y: 90; transform-origin: 50% 100%; animation: dance 1.1s ease-in-out infinite alternate; }
+.eyeball { width: min(8vw, 7vh); right: 5%; top: 66svh; --x: 90; animation-delay: -3s; }
+.shouting .disco { animation: tumble .9s linear infinite; }
+.shouting .fish { animation-duration: .25s; }
+@keyframes bob { from { transform: translateY(-9px) rotate(-5deg); } to { transform: translateY(9px) rotate(5deg); } }
+@keyframes tumble { to { transform: rotate(360deg); } }
+@keyframes burn { from { transform: scale(1, .9) rotate(-3deg); } to { transform: scale(.92, 1.12) rotate(3deg); } }
+@keyframes dance { from { transform: rotate(-9deg); } to { transform: rotate(9deg) translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; padding: 3rem 1rem 4rem; }
